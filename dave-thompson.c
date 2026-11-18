@@ -543,7 +543,7 @@ bool custom_shift(uint16_t keycode, keyrecord_t *record) {
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Spanish Letters: {á, é, í, ó, ú, ñ, Á, É, Í, Ó, Ú, ¿, ¡}
+// Spanish Letters: {á, é, í, ó, ú, ü, ñ, Á, É, Í, Ó, Ú, Ü, Ñ, ¿, ¡, º, ª}
 //
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -569,13 +569,15 @@ bool process_spanish_char(uint16_t keycode) {
   switch (base_kc) {
     case KC_A: case KC_E: case KC_I: case KC_O: case KC_U:
       // a —> á, A —> Á (also e,i,o,u)
-      dead_key = A(KC_E);  follow_key = base_kc;  break;
+      dead_key = A(KC_E);  follow_key = base_kc;    break;
+    case KC_V: // v —> ü, V —> Ü
+      dead_key = A(KC_U);  follow_key = KC_U;       break;
     case KC_N: // n —> ñ, N —> Ñ
-      dead_key = A(KC_N);  follow_key = base_kc;  break;
-    case KC_DOT: // ! —> ¡
-      if (shifted) {dead_key = A(KC_1);}          break;
-    case KC_COMM: // ? —> ¿
-      if (shifted) {dead_key = A(S(KC_SLSH));}    break;
+      dead_key = A(KC_N);  follow_key = base_kc;    break;
+    case KC_DOT: // . —> º, ! —> ¡
+      dead_key = shifted ? A(KC_1) : A(KC_0);       break;
+    case KC_COMM: // , —> ª, ? —> ¿
+      dead_key = shifted ? A(S(KC_SLSH)) : A(KC_9); break;
   }
 
   // replace typed key with dead_key and follow_key
