@@ -368,7 +368,7 @@ const uint16_t PROGMEM prev_tab[]     = {SFT_H,   GUI_A,            COMBO_END};
 const uint16_t PROGMEM next_tab[]     = {GUI_A,   ALT_E,            COMBO_END};
 const uint16_t PROGMEM left_screen[]  = {KC_L,    KC_D,    KC_W,    COMBO_END};
 const uint16_t PROGMEM vol_up[]       = {KC_QUOT, KC_F,             COMBO_END};
-const uint16_t PROGMEM light_1[]      = {KC_U,    KC_J,             COMBO_END};
+const uint16_t PROGMEM light_3[]      = {KC_U,    KC_J,             COMBO_END};
 
 // -- NAV Row 2 --
 const uint16_t PROGMEM select_all[]   = {ALT_R,   GUI_T,            COMBO_END};
@@ -387,7 +387,7 @@ const uint16_t PROGMEM right_screen[] = {KC_X,    KC_M,    KC_C,    COMBO_END};
 const uint16_t PROGMEM swap_screen[]  = {SFT_H,   GUI_A,   ALT_E,   COMBO_END};
 const uint16_t PROGMEM bright_down[]  = {KC_P,    KC_COMM,          COMBO_END};
 const uint16_t PROGMEM bright_up[]    = {KC_COMM, KC_DOT,           COMBO_END};
-const uint16_t PROGMEM light_3[]      = {KC_DOT,  KC_COLN,          COMBO_END};
+const uint16_t PROGMEM light_1[]      = {KC_DOT,  KC_COLN,          COMBO_END};
 
 // -- Any Layer --
 const uint16_t PROGMEM lyr_lock[]     = {ALT_R,   GUI_T,   GUI_A,   ALT_E,   COMBO_END};
@@ -427,7 +427,7 @@ const uint16_t PROGMEM qk_boot[]      = {KC_J,    CTL_I,   KC_COLN, COMBO_END};
   X(next_tab,     G(S(KC_RBRC)))  /* ▼ + ▶              => Next Tab       */  \
   X(left_screen,  HYPR(KC_L))     /* ⌫ + close + min    => Tile Left      */  \
   X(vol_up,       VOL_UP)         /* edit + ◀sel        => Volume Up      */  \
-  X(light_1,      LIGHT_1)        /* sel▶ + lock        => Light 1        */  \
+  X(light_3,      LIGHT_3)        /* sel▶ + lock        => Light 3        */  \
                                                                               \
   /* NAV Row 2 */                                                             \
   X(select_all,   G(KC_A))        /* cut + copy         => Select All     */  \
@@ -446,7 +446,7 @@ const uint16_t PROGMEM qk_boot[]      = {KC_J,    CTL_I,   KC_COLN, COMBO_END};
   X(swap_screen,  HYPR(KC_D))     /* ◀ + ▼ + ▶          => Swap Screen    */  \
   X(bright_down,  BRGH_DN)        /* alfred + ▼sel      => Brightness Dn  */  \
   X(bright_up,    BRGH_UP)        /* ▼sel + switch      => Brightness Up  */  \
-  X(light_3,      LIGHT_3)        /* switch + ☺         => Light 3        */
+  X(light_1,      LIGHT_1)        /* switch + ☺         => Light 1        */
 
 // Any-layer combos
 #define ANY_COMBOS                                                            \
