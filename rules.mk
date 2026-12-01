@@ -21,3 +21,6 @@ LAYER_LOCK_ENABLE = yes
 # Lumberjack
 # KEYCODE_STRING_ENABLE = no
 # LUMBERJACK_ENABLE = no
+
+# Alfonso
+ALFONSO_OS = mac

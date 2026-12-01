@@ -11,7 +11,6 @@ enum custom_keycodes {
   RGB_SLD = SAFE_RANGE,
   NUM_WRD,
   LYR_TOG,
-  SPANISH,
   // Select Word harness (if uninstalled for space)
   // SELWORD,
   // SELWBAK,
@@ -404,7 +403,7 @@ const uint16_t PROGMEM qk_boot[]      = {KC_J,    CTL_I,   KC_COLN, COMBO_END};
                                                                               \
   /* BASE/NUM Row 1 */                                                        \
   X(hyphen,       HYP_ARW)        /* D + W              => - " — " —>     */  \
-  X(spanish,      SPANISH)        /* L + D + O + U      => Spanish        */  \
+  X(spanish,      ALFONSO)        /* L + D + O + U      => Spanish        */  \
   X(caps_word,    CW_TOGG)        /* L + D + W          => Caps Word      */  \
   X(num_word,     NUM_WRD)        /* F + O + U          => Num Word       */  \
                                                                               \
@@ -548,85 +547,6 @@ bool custom_shift(uint16_t keycode, keyrecord_t *record) {
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Spanish Letters: {á, é, í, ó, ú, ü, ñ, Á, É, Í, Ó, Ú, Ü, Ñ, ¿, ¡, º, ª}
-//
-///////////////////////////////////////////////////////////////////////////////
-
-// sends Spanish version of the current keycode (and returns true on success)
-bool process_spanish_char(uint16_t keycode) {
-    
-  // get base keycode
-  uint16_t base_kc = keycode;
-  if (IS_QK_MOD_TAP(keycode))
-    base_kc = QK_MOD_TAP_GET_TAP_KEYCODE(keycode);
-  else if (IS_QK_LAYER_TAP(keycode))
-    base_kc = QK_LAYER_TAP_GET_TAP_KEYCODE(keycode);
-
-  // get shift state
-  if (is_caps_word_on()) caps_word_press_user(keycode); // run caps word early
-  uint8_t saved_mods = get_mods();
-  uint8_t saved_weak = get_weak_mods();
-  bool shifted = (saved_mods | saved_weak) & MOD_MASK_SHIFT;
-  
-  // if key can be made spanish, set dead_key and follow_key
-  uint16_t dead_key = KC_NO;
-  uint16_t follow_key = KC_NO;
-  switch (base_kc) {
-    case KC_A: case KC_E: case KC_I: case KC_O: case KC_U:
-      // a —> á, A —> Á (also e,i,o,u)
-      dead_key = A(KC_E);  follow_key = base_kc;    break;
-    case KC_V: // v —> ü, V —> Ü
-      dead_key = A(KC_U);  follow_key = KC_U;       break;
-    case KC_N: // n —> ñ, N —> Ñ
-      dead_key = A(KC_N);  follow_key = base_kc;    break;
-    case KC_DOT: // . —> º, ! —> ¡
-      dead_key = shifted ? A(KC_1) : A(KC_0);       break;
-    case KC_COMM: // , —> ª, ? —> ¿
-      dead_key = shifted ? A(S(KC_SLSH)) : A(KC_9); break;
-  }
-
-  // replace typed key with dead_key and follow_key
-  if (dead_key != KC_NO) {
-    // suspend mods while sending dead key
-    clear_mods();
-    clear_weak_mods();
-    tap_code16(dead_key);
-    // reinstate mods before sending follow key
-    set_mods(saved_mods);
-    set_weak_mods(saved_weak);
-    if (follow_key != KC_NO) tap_code16(follow_key);
-    return true;
-  }
-  return false;
-}
-
-// returns true if either:
-// - this is a spanish leader key
-// - this is a printable Spanish key, which has been successfully sent
-bool process_spanish_keys(uint16_t keycode, keyrecord_t *record) {
-  static bool spanish_pending = false;
-  
-  // Spanish leader key
-  if (keycode == SPANISH) { // remember it was pressed
-    if (record->event.pressed) spanish_pending = true;
-    return true;
-  }
-
-  // Key after Spanish leader key: swap for Spanish version
-  if (spanish_pending && record->event.pressed
-      // ignore mod and layer holds
-      && !(IS_QK_MOD_TAP(keycode) && record->tap.count == 0)
-      && !(IS_QK_LAYER_TAP(keycode) && record->tap.count == 0)) {
-
-    spanish_pending = false;
-    return process_spanish_char(keycode);
-  }
-  return false;
-}
-
-
-///////////////////////////////////////////////////////////////////////////////
-//
 // User macro callbacks
 //
 ///////////////////////////////////////////////////////////////////////////////
@@ -634,8 +554,6 @@ bool process_spanish_keys(uint16_t keycode, keyrecord_t *record) {
 static bool num_word_active = false;
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-
-  if (process_spanish_keys(keycode, record)) return false;
 
   // Hyphen: tap as a plain KC_MINS (custom shift included); hold sends —>
   if (keycode == HYP_ARW) {

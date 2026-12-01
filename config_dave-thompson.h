@@ -53,6 +53,12 @@
 #define SELECT_WORD_OS_MAC
 
 
+// Alfonso //
+//---------//
+#define ALFONSO_INV_QUESTION_KEY    S(KC_COMM)  // custom shifted , is ?
+#define ALFONSO_INV_EXCLAMATION_KEY S(KC_DOT)   // custom shifted . is !
+
+
 // Layers //
 //--------//
 #define LAYER_STATE_8BIT
