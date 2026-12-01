@@ -394,6 +394,7 @@ Some combos exist in `dave-thompson.c` but are intentionally omitted from this d
 | L + D + O + U | Spanish input | `spanish[]` |
 | B + N + Q | Build keymap (`BUILD_K`), any layer | `build_k[]` |
 | J + I + : | Bootloader (`QK_BOOT`), any layer | `qk_boot[]` |
+| . + : | Hyper-S (`HYPR(KC_S)`), BASE/NUM only | `hyper_s[]` |
 | U + J / E + I / . + : | Lights 3, 2, 1 (`LIGHT_3`, `LIGHT_2`, `LIGHT_1`), NAV only | `light_3[]`, `light_2[]`, `light_1[]` |
 
 The D + W hyphen combo also has an undrawn **custom shift**: shifted, it sends ` — ` (space, em dash, space). Its label shows only `-`, unlike the stacked labels on row 3.

@@ -357,6 +357,7 @@ const uint16_t PROGMEM open_paren[]   = {KC_X,    KC_M,             COMBO_END};
 const uint16_t PROGMEM underscore[]   = {KC_M,    KC_C,             COMBO_END};
 const uint16_t PROGMEM at_sign[]      = {KC_P,    KC_COMM,          COMBO_END};
 const uint16_t PROGMEM close_paren[]  = {KC_COMM, KC_DOT,           COMBO_END};
+const uint16_t PROGMEM hyper_s[]      = {KC_DOT,  KC_COLN,          COMBO_END};
 const uint16_t PROGMEM tab[]          = {KC_X,    KC_M,    KC_C,    COMBO_END};
 const uint16_t PROGMEM send_msg[]     = {KC_P,    KC_COMM, KC_DOT,  COMBO_END};
 
@@ -413,6 +414,7 @@ const uint16_t PROGMEM qk_boot[]      = {KC_J,    CTL_I,   KC_COLN, COMBO_END};
   X(underscore,   KC_UNDS)        /* M + C              => _ `            */  \
   X(at_sign,      KC_AT)          /* P + ,              => @ &            */  \
   X(close_paren,  KC_RPRN)        /* , + .              => ) ]            */  \
+  X(hyper_s,      HYPR(KC_S))     /* . + :              => Hyper-S        */  \
   X(tab,          KC_TAB)         /* X + M + C          => Tab            */  \
   X(send_msg,     G(KC_ENTER))    /* P + , + .          => Send (Cmd+Ent) */
 
