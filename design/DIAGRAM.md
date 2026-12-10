@@ -397,7 +397,7 @@ Some combos exist in `dave-thompson.c` but are intentionally omitted from this d
 | . + : | Hyper-S (`HYPR(KC_S)`), BASE/NUM only | `hyper_s[]` |
 | U + J / E + I / . + : | Lights 3, 2, 1 (`LIGHT_3`, `LIGHT_2`, `LIGHT_1`), NAV only | `light_3[]`, `light_2[]`, `light_1[]` |
 
-The D + W hyphen combo also has an undrawn **custom shift**: shifted, it sends ` — ` (space, em dash, space). Its label shows only `-`, unlike the stacked labels on row 3.
+The D + W hyphen combo also has an undrawn **custom shift**: shifted, it sends ` — ` (space, em dash, space). It also has an undrawn **long press**, which sends `—>`. Its label shows only `-`, unlike the stacked labels on row 3.
 
 The diagram is a legibility aid rather than an exhaustive index — the combo grid only stays readable at a glance with so many stripes on it. Which combos are omitted is a presentation choice and may change between iterations; `dave-thompson.c` remains the complete and authoritative list.
 

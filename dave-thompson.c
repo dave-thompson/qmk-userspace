@@ -104,6 +104,9 @@ enum layers {
   /* trigger tap-hold logic in */    \
   /* process_record_user       */    \
                                      \
+  /* Symbols */                      \
+  X(HYP_ARW, LT(BASE, KC_MINS))      \
+                                     \
   /* Editing */                      \
   X(CTL_SPC, LCTL_T(KC_NO))          \
   X(ALT_CUT, LALT_T(KC_NO))          \
@@ -400,7 +403,7 @@ const uint16_t PROGMEM qk_boot[]      = {KC_J,    CTL_I,   KC_COLN, COMBO_END};
 #define BASE_COMBOS                                                           \
                                                                               \
   /* BASE/NUM Row 1 */                                                        \
-  X(hyphen,       KC_MINS)        /* D + W              => - " — "        */  \
+  X(hyphen,       HYP_ARW)        /* D + W              => - " — " —>     */  \
   X(spanish,      SPANISH)        /* L + D + O + U      => Spanish        */  \
   X(caps_word,    CW_TOGG)        /* L + D + W          => Caps Word      */  \
   X(num_word,     NUM_WRD)        /* F + O + U          => Num Word       */  \
@@ -633,6 +636,18 @@ static bool num_word_active = false;
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
   if (process_spanish_keys(keycode, record)) return false;
+
+  // Hyphen: tap as a plain KC_MINS (custom shift included); hold sends —>
+  if (keycode == HYP_ARW) {
+    if (record->tap.count == 0) {
+      if (record->event.pressed) {
+        tap_code16(S(A(KC_MINS)));  // —
+        tap_code16(KC_GT);          // >
+      }
+      return false;
+    }
+    keycode = KC_MINS;
+  }
 
   if (custom_shift(keycode, record)) return false;
 
